@@ -32,14 +32,15 @@ export function Navbar() {
           aria-label={`${siteConfig.name} 홈`}
           className="group flex items-center gap-2.5 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          {/* 히어로 키오스크 타깃을 축소한 마크 */}
-          <span
-            className="relative flex size-7 items-center justify-center rounded-full border-2 border-signal transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none"
-            aria-hidden="true"
-          >
-            <span className="flex size-3.5 items-center justify-center rounded-full border border-signal/60">
-              <span className="size-1 rounded-full bg-signal" />
-            </span>
+          {/* 작은 크기에서도 얼굴이 보이도록 얼굴 부분을 확대해 자름 */}
+          <span className="size-8 shrink-0 overflow-hidden rounded-full ring-1 ring-foreground/10 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+            <img
+              src="/profile-320.jpg"
+              alt=""
+              width={64}
+              height={64}
+              className="size-full origin-[53%_28%] scale-[1.9] object-cover"
+            />
           </span>
           <span className="flex items-baseline gap-2">
             <span className="text-[0.95rem] font-semibold tracking-tight">
