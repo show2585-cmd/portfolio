@@ -101,8 +101,8 @@ export default function Home() {
           현장에서 실제로 돌아간 작업
         </h2>
         <p className="mt-2 text-muted-foreground">
-          팝업스토어와 행사장에서 관람객이 직접 체험한 키오스크입니다. 제가 만든
-          구간부터 재생됩니다.
+          팝업스토어와 전시·행사 현장에서 관람객이 직접 체험한 키오스크입니다. 제가
+          만든 구간부터 재생됩니다.
         </p>
         <div className="scroll-reveal mt-8">
           <Showcase />

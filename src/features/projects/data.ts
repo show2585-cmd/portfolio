@@ -126,6 +126,10 @@ export const experiences: Experience[] = [
           '전시용 웹페이지 개발',
         ],
         stack: ['React', 'TypeScript', 'PHP', 'MySQL'],
+        video: {
+          url: 'https://www.youtube.com/watch?v=FoQ6hzMS4fs&t=23s',
+          note: '영상 0:23부터 제가 개발한 키오스크를 볼 수 있습니다.',
+        },
       },
       {
         title: '제네시스 CMS',
