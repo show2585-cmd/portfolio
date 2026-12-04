@@ -1,99 +1,152 @@
+import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { siteConfig } from '@/lib/site-config'
-import { skillCategories } from '@/features/skills/data'
 import { experiences } from '@/features/projects/data'
+import { projectSlug } from '@/features/projects/slug'
 import { sideProjects } from '@/features/side-projects/data'
+import { Showcase } from '@/features/home/showcase'
 
-const projectCount = experiences.reduce(
-  (sum, experience) => sum + experience.projects.length,
-  0,
-)
+const allProjects = experiences.flatMap((experience) => experience.projects)
+
+// 영상은 없지만 면접에서 보여주고 싶은 프로젝트
+const notableTitles = [
+  '필라코리아 세계우표전시회',
+  '제네시스 CMS',
+  '삼성닷컴 운영 (Samsung.com)',
+  '광고자율심의기구 시스템 마이그레이션',
+]
+const notable = notableTitles
+  .map((title) => allProjects.find((project) => project.title === title))
+  .filter((project) => project !== undefined)
 
 export default function Home() {
-  const highlightSkills = skillCategories[0].items.slice(0, 4)
-
-  const stats = [
-    { value: `${projectCount}+`, label: '실무 프로젝트' },
-    { value: `${sideProjects.length}`, label: '사이드 프로젝트' },
-    { value: '2회', label: '우수사원상 수상' },
+  const facts = [
+    { label: '실무 프로젝트', value: `${allProjects.length}개` },
+    { label: '사이드 프로젝트', value: `${sideProjects.length}개` },
+    { label: '우수사원상', value: '2회 수상' },
   ]
 
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="bg-grid absolute inset-0 -z-10" aria-hidden="true" />
-      <div
-        className="absolute top-0 left-1/2 -z-10 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-foreground/[0.04] blur-3xl"
-        aria-hidden="true"
-      />
-
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-24 pb-24 text-center sm:pt-32 sm:pb-32">
-        <div className="animate-in fade-in slide-in-from-bottom-3 duration-700 fill-mode-both motion-reduce:animate-none">
-          <span className="inline-flex items-center gap-2 rounded-full border bg-background/70 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-            <span className="relative flex size-2 shrink-0" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            {siteConfig.availability}
-          </span>
+    <div className="mx-auto max-w-5xl px-6 pt-16 pb-24 sm:pt-20">
+      <section className="animate-in fade-in duration-700 fill-mode-both motion-reduce:animate-none">
+        <div className="flex items-center gap-5">
+          <img
+            src="/profile-320.jpg"
+            alt={`${siteConfig.name} 프로필 일러스트`}
+            width={160}
+            height={160}
+            className="size-20 shrink-0 rounded-full object-cover object-[50%_25%] ring-1 ring-foreground/10 sm:size-24"
+          />
+          <div>
+            <h1 className="text-4xl font-semibold tracking-tighter sm:text-5xl">
+              {siteConfig.name}
+            </h1>
+            <p className="mt-1.5 text-muted-foreground">{siteConfig.role}</p>
+          </div>
         </div>
 
-        <p className="mt-10 text-xs font-medium tracking-[0.25em] text-muted-foreground uppercase animate-in fade-in slide-in-from-bottom-3 delay-100 duration-700 fill-mode-both motion-reduce:animate-none">
-          {siteConfig.role}
-        </p>
-        <h1 className="text-gradient mt-4 pb-2 text-6xl font-semibold tracking-tighter sm:text-8xl animate-in fade-in slide-in-from-bottom-4 delay-150 duration-700 fill-mode-both motion-reduce:animate-none">
-          {siteConfig.name}
-        </h1>
-        <p className="mt-6 max-w-2xl text-xl font-medium tracking-tight sm:text-2xl animate-in fade-in slide-in-from-bottom-3 delay-200 duration-700 fill-mode-both motion-reduce:animate-none">
-          {siteConfig.tagline}
-        </p>
-        <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground animate-in fade-in slide-in-from-bottom-3 delay-300 duration-700 fill-mode-both motion-reduce:animate-none">
-          {siteConfig.summary}
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-3 animate-in fade-in slide-in-from-bottom-3 delay-500 duration-700 fill-mode-both motion-reduce:animate-none">
-          <Button
-            render={<Link to="/projects" />}
-            size="lg"
-            className="h-11 rounded-full px-6"
-          >
-            프로젝트 보기
-            <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
-          </Button>
-          <Button
-            render={<Link to="/agents" />}
-            variant="outline"
-            size="lg"
-            className="h-11 rounded-full px-6"
-          >
-            AI 에이전트 보기
-            <ArrowUpRight className="transition-transform group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
-          </Button>
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div>
+            <p className="text-2xl font-medium tracking-tight sm:text-3xl">
+              {siteConfig.tagline.split(' ').map((word, i) => (
+                <Fragment key={i}>
+                  <span
+                    className="inline-block motion-safe:animate-[word-rise_700ms_cubic-bezier(0.2,0.7,0.2,1)_both]"
+                    style={{ animationDelay: `${200 + i * 90}ms` }}
+                  >
+                    {word}
+                  </span>{' '}
+                </Fragment>
+              ))}
+            </p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+              {siteConfig.summary}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:justify-end">
+            <Button
+              render={<Link to="/projects" />}
+              size="lg"
+              className="h-11 rounded-full px-6"
+            >
+              프로젝트 보기
+              <ArrowRight className="transition-transform group-hover/button:translate-x-0.5" />
+            </Button>
+            <Button
+              render={<Link to="/agents" />}
+              variant="outline"
+              size="lg"
+              className="h-11 rounded-full px-6"
+            >
+              AI 에이전트 보기
+              <ArrowUpRight className="transition-transform group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5" />
+            </Button>
+          </div>
         </div>
 
-        <dl className="mt-20 grid w-full max-w-3xl grid-cols-3 divide-x border-y animate-in fade-in delay-700 duration-1000 fill-mode-both motion-reduce:animate-none">
-          {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col px-2 py-7">
-              <dt className="text-xs text-muted-foreground sm:text-sm">
-                {stat.label}
-              </dt>
-              <dd className="order-first mb-1.5 text-3xl font-semibold tracking-tighter tabular-nums sm:text-4xl">
-                {stat.value}
-              </dd>
+        <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-y py-5 text-sm">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex gap-2">
+              <dt className="text-muted-foreground">{fact.label}</dt>
+              <dd className="font-medium tabular-nums">{fact.value}</dd>
             </div>
           ))}
         </dl>
+      </section>
 
-        <ul className="mt-10 flex max-w-3xl flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          {highlightSkills.map((skill) => (
-            <li key={skill} className="flex items-center gap-2">
-              <span className="size-1 rounded-full bg-foreground/30" aria-hidden="true" />
-              {skill}
+      <section aria-labelledby="showcase-title" className="mt-16">
+        <h2 id="showcase-title" className="text-2xl font-semibold tracking-tight">
+          현장에서 실제로 돌아간 작업
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          팝업스토어와 행사장에서 관람객이 직접 체험한 키오스크입니다. 제가 만든
+          구간부터 재생됩니다.
+        </p>
+        <div className="scroll-reveal mt-8">
+          <Showcase />
+        </div>
+      </section>
+
+      <section aria-labelledby="notable-title" className="mt-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="notable-title" className="text-2xl font-semibold tracking-tight">
+            그 외 주요 프로젝트
+          </h2>
+          <Link
+            to="/projects"
+            className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            전체 {allProjects.length}개 프로젝트 보기
+          </Link>
+        </div>
+        <ul className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2">
+          {notable.map((project) => (
+            <li key={project.title} className="scroll-reveal border-t">
+              <Link
+                to={`/projects#${projectSlug(project.title)}`}
+                className="group block py-5 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="bg-linear-to-r from-signal to-signal bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 font-semibold tracking-tight transition-[background-size] duration-500 ease-out group-hover:bg-[length:100%_2px] group-focus-visible:bg-[length:100%_2px] motion-reduce:transition-none">
+                    {project.title}
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </span>
+                {project.client && (
+                  <span className="mt-0.5 block text-sm text-muted-foreground">
+                    {project.client}
+                  </span>
+                )}
+                <span className="mt-2 line-clamp-2 block text-sm leading-relaxed text-muted-foreground">
+                  {project.description}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+      </section>
+    </div>
   )
 }

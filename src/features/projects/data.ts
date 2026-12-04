@@ -2,6 +2,28 @@ import type { Experience } from '@/types'
 
 export const experiences: Experience[] = [
   {
+    company: '프리랜서',
+    period: '2026.09 ~ 2026.12',
+    projects: [
+      {
+        title: '비씨카드 EOS 프로젝트',
+        type: 'WEB',
+        client: 'BC카드',
+        contribution: '40%',
+        description:
+          'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
+        responsibilities: [
+          '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
+          '공통 컴포넌트 개발',
+          '크로스 브라우징 대응',
+          '중복 스타일 정리 등 UI 최적화',
+          '기획·디자인 요구사항 반영 및 UI 이슈 해결',
+        ],
+        stack: ['Thymeleaf', 'CSS', 'JavaScript'],
+      },
+    ],
+  },
+  {
     company: '㈜브라이트벨',
     period: '2023.11 ~ 2026.06',
     projects: [
@@ -11,8 +33,12 @@ export const experiences: Experience[] = [
         client: 'HSAD',
         contribution: '100%',
         description: 'React Native 기반 화담숲 모바일 애플리케이션 UI를 개발했습니다.',
-        responsibilities: ['UI 개발', '컴포넌트 개발', '앱 화면 최적화'],
-        stack: ['React Native', 'TypeScript'],
+        responsibilities: [
+          '디자인 시안 기반 React Native 화면 UI 퍼블리싱',
+          '공통 UI 컴포넌트와 스타일 구조화로 화면 간 일관성 유지',
+          'useWindowDimensions로 디바이스별 해상도·화면 비율 대응',
+        ],
+        stack: ['React Native', 'TypeScript', 'SCSS'],
       },
       {
         title: '발로란트 팝업스토어',
@@ -22,12 +48,17 @@ export const experiences: Experience[] = [
         description:
           '스크린 사격 체험이 가능한 인터랙티브 키오스크와 팝업스토어 웹페이지를 개발했습니다.',
         responsibilities: [
-          'React 기반 키오스크 개발',
-          '게임 인터랙션 구현',
-          'PHP API 개발',
-          '관리자 페이지 개발',
+          '발로란트 튜토리얼 맵 기반 스크린 사격 게임 개발',
+          '랜덤 위치 타겟 등장 및 헤드샷 3점 / 바디샷 2점 점수 산정 로직',
+          '60초 제한 시간 동안 실시간 점수 계산과 게임 상태·이벤트 관리',
+          'Electron으로 현장에서 안정적으로 구동되는 데스크톱 콘텐츠 구현',
+          'PHP · MySQL 기반 게임 결과 및 플레이 데이터 백오피스 API 구축',
         ],
-        stack: ['React', 'TypeScript', 'PHP', 'MySQL'],
+        stack: ['React', 'Electron', 'TypeScript', 'PHP', 'MySQL'],
+        video: {
+          url: 'https://youtu.be/suxXEw4vF6E?t=165',
+          note: '관람객 체험 영상 중 2:45~4:38 구간이 제가 만든 사격 게임입니다.',
+        },
       },
       {
         title: '사노피',
@@ -37,6 +68,10 @@ export const experiences: Experience[] = [
         description: '바람개비 회전수를 활용한 체험형 게임 키오스크를 개발했습니다.',
         responsibilities: ['게임 로직 개발', '센서 데이터 연동', '관리자 기능 개발'],
         stack: ['React', 'TypeScript', 'PHP', 'MySQL'],
+        video: {
+          url: 'https://www.youtube.com/watch?v=-QP8K-MGILc&t=467s',
+          note: '영상 중 7:47~10:40 구간이 제가 개발한 체험형 게임 키오스크입니다.',
+        },
       },
       {
         title: '필라코리아 세계우표전시회',
@@ -46,11 +81,16 @@ export const experiences: Experience[] = [
         description:
           '감정 분석과 EEG(뇌파) 데이터를 활용한 체험형 키오스크를 개발했습니다.',
         responsibilities: [
-          '감정 분석 결과 시각화',
-          '뇌파집중도에 따라 게임 로직 개발',
-          '관리자 기능 개발',
+          '블루투스 뇌파 측정 디바이스 연동 및 실시간 집중도 분석',
+          '집중도에 따라 AI 생성 영상의 재생 속도를 실시간 조절해 우표 이동 속도에 반영',
+          '우표 총 이동 거리와 측정 시간 동안의 평균 집중도 산출',
+          'face-api.js로 얼굴 인식 후 행복·슬픔·화남·놀람 등 표정 분석',
+          '감정 결과에 따라 노출 콘텐츠와 결과 화면이 달라지는 분기 로직',
+          'i18n 다국어 지원 및 언어 설정에 따른 동적 UI 전환',
+          '태블릿 기준 촬영부터 결과 노출까지 전체 사용자 플로우 구현',
+          'PHP · MySQL 기반 백오피스 API와 데이터 구조 구축',
         ],
-        stack: ['React', 'React-Native', 'TypeScript', 'PHP', 'MySQL'],
+        stack: ['React', 'React Native', 'TypeScript', 'i18n', 'face-api.js', 'PHP', 'MySQL'],
       },
       {
         title: '코리아그랜드세일',
@@ -59,11 +99,18 @@ export const experiences: Experience[] = [
         contribution: '100%',
         description: '감정 분석 기능을 활용한 이벤트 키오스크를 개발했습니다.',
         responsibilities: [
-          'React Native 기반 UI 개발',
-          'API 연동',
-          '관리자 기능 개발',
+          '태블릿 촬영 사진을 Base64로 변환해 백오피스 API로 전송',
+          'face-api.js로 얼굴 인식 후 행복·슬픔·화남·놀람 등 표정 분석',
+          '감정 결과에 따라 노출 콘텐츠와 결과 화면이 달라지는 분기 로직',
+          'i18n 다국어 지원 및 언어 설정에 따른 동적 UI 전환',
+          '태블릿 기준 촬영부터 결과 노출까지 전체 사용자 플로우 구현',
+          'PHP · MySQL 기반 감정 분석 결과 관리 API 구축',
         ],
-        stack: ['React Native', 'PHP', 'MySQL'],
+        stack: ['React Native', 'TypeScript', 'i18n', 'face-api.js', 'PHP', 'MySQL'],
+        video: {
+          url: 'https://www.youtube.com/watch?v=-QP8K-MGILc&t=614s',
+          note: '영상 중 10:14~10:40 구간이 제가 만든 감정 분석 키오스크입니다.',
+        },
       },
       {
         title: '현대자동차그룹 로보틱스랩 A+A2025',
@@ -81,18 +128,36 @@ export const experiences: Experience[] = [
         stack: ['React', 'TypeScript', 'PHP', 'MySQL'],
       },
       {
+        title: '제네시스 CMS',
+        type: 'WEB',
+        client: '현대오토에버',
+        contribution: '100%',
+        description:
+          '제네시스 CMS의 초기 디자인 시스템을 구축하고, 이후 설계와 유지보수를 전담하며 Storybook으로 문서화했습니다.',
+        responsibilities: [
+          '디자인 시스템 구축 및 유지보수',
+          'Storybook 문서화 및 컴포넌트 예제 코드 작성',
+          'MUI 기반 컴포넌트 설계 및 확장',
+          '클라이언트와 데일리 스크럼 진행',
+        ],
+        stack: ['React', 'TypeScript', 'MUI', 'Storybook'],
+      },
+      {
         title: '광고자율심의기구 시스템 마이그레이션',
         type: 'WEB',
         contribution: '100%',
         description:
-          '기존 ASP 기반 광고자율심의기구 시스템을 PHP 기반으로 마이그레이션하고, 데이터베이스를 MSSQL에서 MySQL로 이전한 프로젝트입니다.',
+          '기존 ASP 기반 광고자율심의기구 시스템을 PHP로, 데이터베이스를 MSSQL에서 MySQL로 이전하고 결제·본인인증 모듈을 연동한 프로젝트입니다.',
         responsibilities: [
-          'ASP → PHP 마이그레이션',
-          'MSSQL → MySQL 데이터 마이그레이션',
-          '기존 기능 재구현',
-          '관리자 시스템 개발 및 유지보수',
+          '기존 ASP 소스와 MSSQL 구조를 분석해 기능·데이터 흐름 파악',
+          '업무 흐름을 유지하며 ASP → PHP 마이그레이션',
+          'MSSQL → MySQL 데이터 이전 및 서비스 로직 적용',
+          '기존 기능 정상 동작 검증으로 안정적인 시스템 전환',
+          'KG이니시스 결제모듈 연동 (결제 요청, 결과 처리, 상태 반영)',
+          'PASS 본인인증 연동 및 회원가입·주요 업무 프로세스 연계',
+          '레거시 기능 유지보수와 요구사항 기반 기능·UI 개선',
         ],
-        stack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
+        stack: ['PHP', 'MySQL', 'MSSQL', 'HTML', 'CSS', 'JavaScript', 'jQuery', 'KG이니시스', 'PASS 본인인증'],
       },
       {
         title: '현대 모터스튜디오 퍼블리싱',
@@ -126,10 +191,10 @@ export const experiences: Experience[] = [
         description:
           '삼성전자 공식 홈페이지 운영 프로젝트로 삼성 언팩(Unpacked) 이벤트와 다양한 기획전 페이지를 제작했습니다.',
         responsibilities: [
-          '삼성 언팩 이벤트 페이지 제작',
-          '기획전 페이지 퍼블리싱',
-          '반응형 웹 구현',
-          '운영 및 유지보수',
+          '삼성 언팩 이벤트 및 기획전 페이지 퍼블리싱',
+          '미디어 쿼리와 px → vw 변환으로 다양한 해상도 대응',
+          '웹 접근성 기준 준수 및 접근성 심사 통과, 운영 중 기준 유지',
+          '디자인 변경에 대응하며 기존 UI 일관성 유지',
         ],
         stack: ['HTML', 'SCSS', 'JavaScript', 'Gulp'],
       },
@@ -146,6 +211,7 @@ export const experiences: Experience[] = [
         description: '산업기술평가관리원 홈페이지 퍼블리싱 프로젝트를 진행했습니다.',
         responsibilities: [
           '홈페이지 퍼블리싱',
+          '웹 접근성 기준 준수 및 접근성 심사 통과, 운영 중 기준 유지',
           '반응형 웹 구현',
           '크로스 브라우징',
           '유지보수',
@@ -156,14 +222,16 @@ export const experiences: Experience[] = [
         title: '농업ON 홈페이지',
         type: 'WEB',
         contribution: '100%',
-        description: '농림축산식품부 농업ON 홈페이지 퍼블리싱 프로젝트를 진행했습니다.',
+        description:
+          '농림축산식품부 농업ON 홈페이지의 웹디자인부터 퍼블리싱까지 전 과정을 단독으로 진행했습니다.',
         responsibilities: [
-          '홈페이지 퍼블리싱',
-          'UI 구현',
-          'jQuery 인터랙션 개발',
+          'Photoshop으로 페이지별 레이아웃과 디자인 시안 직접 제작',
+          '시안과 동일한 화면을 HTML · CSS로 구현',
+          'jQuery로 메뉴·슬라이드·탭 인터랙션 개발',
+          '구현 가능성과 유지보수성을 고려한 UI 설계',
           '유지보수',
         ],
-        stack: ['HTML', 'CSS', 'JavaScript', 'jQuery'],
+        stack: ['Photoshop', 'HTML', 'CSS', 'JavaScript', 'jQuery'],
       },
       {
         title: '농림축산식품부 홈페이지 유지보수',

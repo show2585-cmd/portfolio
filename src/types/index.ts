@@ -11,6 +11,12 @@ export interface Project {
   description: string
   responsibilities: string[]
   stack: string[]
+  video?: ProjectVideo
+}
+
+export interface ProjectVideo {
+  url: string
+  note: string
 }
 
 export interface Experience {
