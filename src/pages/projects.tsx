@@ -26,7 +26,10 @@ export default function Projects() {
   const { hash } = useLocation()
   const hashId = decodeURIComponent(hash.slice(1))
   const [filter, setFilter] = useState<Filter>('ALL')
-  const [open, setOpen] = useState<string[]>(() => (hashId ? [hashId] : []))
+  // 우선 모든 프로젝트를 펼친 상태로 시작 (개별 접기/펼치기는 유지)
+  const [open, setOpen] = useState<string[]>(() =>
+    allProjects.map((project) => projectSlug(project.title)),
+  )
 
   useEffect(() => {
     if (!hashId) return
@@ -213,6 +216,20 @@ export default function Projects() {
                               <span className="sr-only">(유튜브, 새 창)</span>
                             </a>
                             {project.video.note}
+                          </p>
+                        )}
+                        {project.video && (
+                          <p className="mt-2 text-sm text-muted-foreground">
+                            영상 링크:{' '}
+                            <a
+                              href={project.video.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="break-all underline underline-offset-4 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                            >
+                              {project.video.url}
+                              <span className="sr-only">(유튜브, 새 창)</span>
+                            </a>
                           </p>
                         )}
                       </div>
