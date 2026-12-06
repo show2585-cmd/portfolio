@@ -1,28 +1,29 @@
 import type { Experience } from '@/types'
 
 export const experiences: Experience[] = [
-  {
-    company: '프리랜서',
-    period: '2026.09 ~ 2026.12',
-    projects: [
-      {
-        title: '비씨카드 EOS 프로젝트',
-        type: 'WEB',
-        client: 'BC카드',
-        contribution: '40%',
-        description:
-          'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
-        responsibilities: [
-          '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
-          '공통 컴포넌트 개발',
-          '크로스 브라우징 대응',
-          '중복 스타일 정리 등 UI 최적화',
-          '기획·디자인 요구사항 반영 및 UI 이슈 해결',
-        ],
-        stack: ['Thymeleaf', 'CSS', 'JavaScript'],
-      },
-    ],
-  },
+  // TODO: 비씨카드 프리랜서 프로젝트 — 임시 비노출 (주석 해제 시 다시 노출)
+  // {
+  //   company: '프리랜서',
+  //   period: '2026.09 ~ 2026.12',
+  //   projects: [
+  //     {
+  //       title: '비씨카드 EOS 프로젝트',
+  //       type: 'WEB',
+  //       client: 'BC카드',
+  //       contribution: '40%',
+  //       description:
+  //         'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
+  //       responsibilities: [
+  //         '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
+  //         '공통 컴포넌트 개발',
+  //         '크로스 브라우징 대응',
+  //         '중복 스타일 정리 등 UI 최적화',
+  //         '기획·디자인 요구사항 반영 및 UI 이슈 해결',
+  //       ],
+  //       stack: ['Thymeleaf', 'CSS', 'JavaScript'],
+  //     },
+  //   ],
+  // },
   {
     company: '㈜브라이트벨',
     period: '2023.11 ~ 2026.06',
