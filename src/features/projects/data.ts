@@ -1,32 +1,33 @@
 import type { Experience } from '@/types'
 
 export const experiences: Experience[] = [
-  // TODO: 비씨카드 프리랜서 프로젝트 — 임시 비노출 (주석 해제 시 다시 노출)
-  // {
-  //   company: '프리랜서',
-  //   period: '2026.09 ~ 2026.12',
-  //   projects: [
-  //     {
-  //       title: '비씨카드 EOS 프로젝트',
-  //       type: 'WEB',
-  //       client: 'BC카드',
-  //       contribution: '40%',
-  //       description:
-  //         'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
-  //       responsibilities: [
-  //         '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
-  //         '공통 컴포넌트 개발',
-  //         '크로스 브라우징 대응',
-  //         '중복 스타일 정리 등 UI 최적화',
-  //         '기획·디자인 요구사항 반영 및 UI 이슈 해결',
-  //       ],
-  //       stack: ['Thymeleaf', 'CSS', 'JavaScript'],
-  //     },
-  //   ],
-  // },
+  {
+    company: '프리랜서',
+    period: '2026.09 ~ 2026.12',
+    summary: 'BC카드 EOS 반응형 UI · 공통 컴포넌트 퍼블리싱',
+    projects: [
+      {
+        title: '비씨카드 EOS 프로젝트',
+        type: 'WEB',
+        client: 'BC카드',
+        contribution: '40%',
+        description:
+          'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
+        responsibilities: [
+          '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
+          '공통 컴포넌트 개발',
+          '크로스 브라우징 대응',
+          '중복 스타일 정리 등 UI 최적화',
+          '기획·디자인 요구사항 반영 및 UI 이슈 해결',
+        ],
+        stack: ['Thymeleaf', 'CSS', 'JavaScript'],
+      },
+    ],
+  },
   {
     company: '㈜브라이트벨',
     period: '2023.11 ~ 2026.06',
+    summary: 'React · React Native 프론트엔드, 체험형 키오스크, 디자인 시스템, PHP 백오피스',
     projects: [
       {
         title: '화담숲 모바일 애플리케이션',
@@ -47,15 +48,18 @@ export const experiences: Experience[] = [
         client: '발로란트',
         contribution: '100%',
         description:
-          '스크린 사격 체험이 가능한 인터랙티브 키오스크와 팝업스토어 웹페이지를 개발했습니다.',
+          '팝업스토어 현장의 체험형 콘텐츠(스크린 사격 · 랭킹보드, 밴딩머신, 드로잉 태블릿)와 팝업스토어 웹페이지, 이를 관리하는 PHP 백오피스를 개발했습니다.',
         responsibilities: [
           '발로란트 튜토리얼 맵 기반 스크린 사격 게임 개발',
           '랜덤 위치 타겟 등장 및 헤드샷 3점 / 바디샷 2점 점수 산정 로직',
           '60초 제한 시간 동안 실시간 점수 계산과 게임 상태·이벤트 관리',
+          '사격 결과를 저장해 순위를 보여주는 랭킹보드 구현',
+          'React Native 기반 밴딩머신 체험 콘텐츠 개발',
+          '태블릿 드로잉 콘텐츠 개발, 완성된 그림을 Base64 이미지로 변환해 DB 저장',
           'Electron으로 현장에서 안정적으로 구동되는 데스크톱 콘텐츠 구현',
-          'PHP · MySQL 기반 게임 결과 및 플레이 데이터 백오피스 API 구축',
+          'PHP · MySQL 백오피스 API로 참여자 수와 체험 결과 데이터 저장·관리',
         ],
-        stack: ['React', 'Electron', 'TypeScript', 'PHP', 'MySQL'],
+        stack: ['React', 'React Native', 'Electron', 'TypeScript', 'PHP', 'MySQL'],
         video: {
           url: 'https://youtu.be/suxXEw4vF6E?t=165',
           note: '관람객 체험 영상 중 2:45~4:38 구간이 제가 만든 사격 게임입니다.',
@@ -66,8 +70,15 @@ export const experiences: Experience[] = [
         type: 'KIOSK',
         client: '사노피',
         contribution: '100%',
-        description: '바람개비 회전수를 활용한 체험형 게임 키오스크를 개발했습니다.',
-        responsibilities: ['게임 로직 개발', '센서 데이터 연동', '관리자 기능 개발'],
+        description:
+          '바람개비 회전수 센서 데이터와 연령대·성별 평균에 맞춘 게임 로직으로 동작하는 체험형 게임 키오스크와, 결과 데이터를 관리하는 어드민을 개발했습니다.',
+        responsibilities: [
+          'TCP 통신으로 센서 장치의 바람개비 회전수 데이터를 실시간 수신하고 게임 데이터로 활용',
+          '참여자의 연령대·성별 정보를 받아 해당 그룹의 평균 수치에 맞춰 게임 로직 설계',
+          'PHP · MySQL 기반 참여 결과 저장 API 구축',
+          '어드민에서 연령대·성별 등 조건별 필터 조회 기능 구현',
+          '조회 결과 Excel 다운로드 기능 구현',
+        ],
         stack: ['React', 'TypeScript', 'PHP', 'MySQL'],
         video: {
           url: 'https://www.youtube.com/watch?v=-QP8K-MGILc&t=467s',
@@ -187,6 +198,7 @@ export const experiences: Experience[] = [
   {
     company: '㈜비스톤스',
     period: '2022.08 ~ 2023.09',
+    summary: '삼성닷컴 운영 · 언팩 이벤트와 기획전 퍼블리싱',
     projects: [
       {
         title: '삼성닷컴 운영 (Samsung.com)',
@@ -208,6 +220,7 @@ export const experiences: Experience[] = [
   {
     company: '㈜디온컴즈',
     period: '2020.10 ~ 2022.05',
+    summary: '공공기관 홈페이지 웹디자인 · 퍼블리싱 · 웹 접근성',
     projects: [
       {
         title: '산업기술평가관리원 홈페이지',

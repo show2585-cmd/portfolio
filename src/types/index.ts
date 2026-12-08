@@ -3,6 +3,11 @@ export interface SkillCategory {
   items: string[]
 }
 
+export interface TechGroup {
+  title: string
+  items: string[]
+}
+
 export interface Project {
   title: string
   type: string
@@ -22,17 +27,9 @@ export interface ProjectVideo {
 export interface Experience {
   company: string
   period: string
+  /** 경력 타임라인에 보이는 한 줄 요약 */
+  summary: string
   projects: Project[]
-}
-
-export interface SideProject {
-  title: string
-  period: string
-  description: string
-  features: string[]
-  stack: string[]
-  image?: string
-  link?: string
 }
 
 export interface AgentBoundary {

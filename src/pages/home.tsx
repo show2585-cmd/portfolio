@@ -5,7 +5,6 @@ import { Button } from '@/shared/ui/button'
 import { siteConfig } from '@/lib/site-config'
 import { experiences } from '@/features/projects/data'
 import { projectSlug } from '@/features/projects/slug'
-import { sideProjects } from '@/features/side-projects/data'
 import { Showcase } from '@/features/home/showcase'
 
 const allProjects = experiences.flatMap((experience) => experience.projects)
@@ -23,8 +22,8 @@ const notable = notableTitles
 
 export default function Home() {
   const facts = [
+    { label: '경력', value: '5년 9개월' },
     { label: '실무 프로젝트', value: `${allProjects.length}개` },
-    { label: '사이드 프로젝트', value: `${sideProjects.length}개` },
     { label: '우수사원상', value: '2회 수상' },
   ]
 
@@ -94,6 +93,43 @@ export default function Home() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section aria-labelledby="career-title" className="mt-16">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="career-title" className="text-2xl font-semibold tracking-tight">
+            경력
+          </h2>
+          <Link
+            to="/projects"
+            className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+          >
+            회사별 프로젝트 보기
+          </Link>
+        </div>
+        <ol className="mt-6 border-t">
+          {experiences.map((experience) => (
+            <li
+              key={experience.company}
+              className="grid gap-x-8 gap-y-1 border-b py-4 sm:grid-cols-[10rem_1fr_auto] sm:items-baseline"
+            >
+              <span className="text-sm text-muted-foreground tabular-nums">
+                {experience.period}
+              </span>
+              <span className="min-w-0">
+                <span className="font-semibold tracking-tight">
+                  {experience.company}
+                </span>
+                <span className="mt-0.5 block text-sm leading-relaxed text-muted-foreground">
+                  {experience.summary}
+                </span>
+              </span>
+              <span className="text-sm text-muted-foreground tabular-nums">
+                프로젝트 {experience.projects.length}개
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="showcase-title" className="mt-16">
