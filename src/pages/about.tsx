@@ -11,7 +11,8 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/card'
 import { PageHeader } from '@/shared/page-header'
 import { siteConfig } from '@/lib/site-config'
-import { skillCategories } from '@/features/skills/data'
+import { Badge } from '@/shared/ui/badge'
+import { skillCategories, techStack } from '@/features/skills/data'
 
 const categoryIcons: Record<string, LucideIcon> = {
   'Frontend Development': Code2,
@@ -33,7 +34,26 @@ export default function About() {
         description={siteConfig.summary}
       />
 
-      <div className="mt-14 flex items-baseline justify-between">
+      <h2 className="mt-14 text-2xl font-semibold tracking-tight">Tech Stack</h2>
+      <dl className="mt-6 divide-y border-y">
+        {techStack.map((group) => (
+          <div
+            key={group.title}
+            className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-6"
+          >
+            <dt className="text-sm text-muted-foreground">{group.title}</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {group.items.map((tech) => (
+                <Badge key={tech} variant="outline" className="h-6 px-2.5 text-[0.8rem]">
+                  {tech}
+                </Badge>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-16 flex items-baseline justify-between">
         <h2 className="text-2xl font-semibold tracking-tight">Skills</h2>
         <span className="text-sm text-muted-foreground tabular-nums">
           {skillCategories.length} categories

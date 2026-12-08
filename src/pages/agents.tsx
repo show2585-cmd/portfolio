@@ -16,7 +16,7 @@ export default function Agents() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-20 animate-in fade-in slide-in-from-bottom-2 duration-700 motion-reduce:animate-none">
       <PageHeader
-        index="04"
+        index="03"
         eyebrow="AI Workflow"
         title="AI Agents"
         description={
