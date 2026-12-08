@@ -14,7 +14,6 @@ export const experiences: Experience[] = [
         description:
           'BC카드 EOS 프로젝트에서 반응형 UI와 공통 컴포넌트 퍼블리싱을 담당했습니다.',
         responsibilities: [
-          '미디어 쿼리와 px → vw 변환 기반 반응형 UI 구현',
           '공통 컴포넌트 개발',
           '크로스 브라우징 대응',
           '중복 스타일 정리 등 UI 최적화',
